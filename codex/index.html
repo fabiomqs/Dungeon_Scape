@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dungeon Escape</title>
+    <link rel="stylesheet" href="css/main.css">
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Dungeon Escape">
+      <section class="game-frame">
+        <div class="stage-panel">
+          <canvas id="game-canvas" width="640" height="640" aria-label="Mapa da dungeon"></canvas>
+          <section id="message-log" class="message-log" aria-live="polite"></section>
+        </div>
+        <aside class="side-panel">
+          <div id="hud" class="panel"></div>
+        </aside>
+      </section>
+      <section id="overlay" class="overlay"></section>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

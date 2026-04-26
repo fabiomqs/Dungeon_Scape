@@ -1,0 +1,39 @@
+{
+  "source": "procedural_canvas",
+  "battleSize": 64,
+  "mapSize": 32,
+  "bosses": [
+    {
+      "id": "slime_king",
+      "name": "Slime Rei",
+      "subtitle": "O Tirano Viscoso",
+      "signatureColor": "#5FA060",
+      "passiveEffects": ["internal_pulse", "falling_slime_drops", "wandering_eyes"],
+      "dropVisual": "rusted_crown"
+    },
+    {
+      "id": "fallen_knight",
+      "name": "Cavaleiro Caido",
+      "subtitle": "O Juramento Partido",
+      "signatureColor": "#8A3FBF",
+      "passiveEffects": ["violet_eye_glow", "chain_sway", "torn_cape_motion"],
+      "dropVisual": "violet_t_visor_helm"
+    },
+    {
+      "id": "young_dragon",
+      "name": "Dragao Filhote",
+      "subtitle": "A Cria que Ruge",
+      "signatureColor": "#FF6020",
+      "passiveEffects": ["magma_crack_pulse", "nostril_smoke", "tail_sway"],
+      "dropVisual": "crystalline_red_fang"
+    },
+    {
+      "id": "sealer",
+      "name": "O Selador",
+      "subtitle": "Carcereiro dos Carcereiros",
+      "signatureColor": "#F0D040",
+      "passiveEffects": ["orbiting_artifacts", "golden_eyes", "broken_halo", "floating_robes"],
+      "dropVisual": "broken_halo_shard"
+    }
+  ]
+}

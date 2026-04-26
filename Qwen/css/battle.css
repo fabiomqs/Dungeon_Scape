@@ -1,0 +1,380 @@
+/* ============================================
+   Dungeon Escape — CSS de Batalha
+   ============================================ */
+
+.battle-scene {
+  width: 80%;
+  max-width: 700px;
+  height: 300px;
+  background: linear-gradient(180deg, #0d0d2b 0%, #1a1a3a 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 20px 40px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+/* Chão da cena de batalha */
+.battle-scene::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(180deg, transparent, rgba(30, 30, 60, 0.8));
+}
+
+.battle-hero, .battle-enemy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+}
+
+.battle-hero {
+  margin-bottom: 20px;
+}
+
+.battle-enemy {
+  margin-bottom: 30px;
+}
+
+.hero-sprite {
+  font-size: 64px;
+  margin-bottom: 8px;
+  transition: transform 0.2s;
+}
+
+.hero-sprite-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  margin-bottom: 8px;
+}
+
+.enemy-sprite-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  margin-bottom: 8px;
+}
+
+.enemy-sprite {
+  font-size: 56px;
+  margin-bottom: 8px;
+  transition: transform 0.2s;
+}
+
+/* Chefão maior */
+.enemy-sprite.boss {
+  font-size: 72px;
+}
+
+.battle-stats {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 14px;
+  min-width: 180px;
+}
+
+.battle-stats > div:first-child {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.battle-stats .bar-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.battle-stats .bar-label {
+  width: 24px;
+  font-size: 11px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.battle-stats .bar-track {
+  flex: 1;
+  height: 16px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.battle-stats .bar-track .bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transition: width 0.4s ease-out;
+  background: linear-gradient(90deg, #2a2, #4e4);
+  box-sizing: border-box;
+}
+
+.battle-stats .bar-container span {
+  font-size: 11px;
+  min-width: 45px;
+  font-weight: bold;
+}
+
+/* Barra de HP do inimigo maior */
+.battle-enemy .battle-stats .bar-track {
+  height: 20px;
+}
+
+.battle-enemy .battle-stats .bar-track .bar-fill {
+  background: linear-gradient(90deg, #a22, #e44);
+}
+
+/* Barra de HP do herói */
+.battle-hero .battle-stats .bar-track .bar-fill.hp {
+  background: linear-gradient(90deg, #2a2, #4e4);
+}
+
+/* Barra de MP do herói */
+.battle-hero .battle-stats .bar-track .bar-fill.mp {
+  background: linear-gradient(90deg, #44c, #66f);
+}
+
+/* HP baixo */
+.battle-hero .battle-stats .bar-track .bar-fill.hp.low {
+  background: linear-gradient(90deg, #a22, #c44);
+}
+
+/* HP crítico (piscando) */
+.battle-hero .battle-stats .bar-track .bar-fill.hp.critical {
+  background: linear-gradient(90deg, #800, #a00);
+  animation: pulse-hp-critical 0.6s ease-in-out infinite;
+}
+
+@keyframes pulse-hp-critical {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Flash de dano na barra */
+.battle-stats .bar-track.hit {
+  animation: bar-hit-flash 0.2s ease-out;
+}
+
+@keyframes bar-hit-flash {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 8px 2px rgba(255,50,50,0.8); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* --- Battle Menu --- */
+.battle-menu {
+  width: 80%;
+  max-width: 700px;
+}
+
+.battle-log {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px 16px;
+  min-height: 80px;
+  max-height: 100px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.battle-log .log-entry {
+  margin-bottom: 2px;
+}
+
+.battle-log .log-damage {
+  color: var(--hp-color);
+}
+
+.battle-log .log-heal {
+  color: var(--xp-color);
+}
+
+.battle-log .log-info {
+  color: var(--mp-color);
+}
+
+.battle-log .log-victory {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* Dev mode: cores de dano no battle log */
+.battle-log .log-damage-dev-dealt {
+  color: #9FD020;
+}
+.battle-log .log-damage-dev-received {
+  color: #E0A020;
+}
+.battle-log .log-damage-dev-critical {
+  color: #A8D8E8;
+}
+
+.battle-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.action-btn {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Battle Submenu --- */
+.battle-submenu {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.battle-submenu h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.submenu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-panel-light);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.submenu-item:hover {
+  border-color: var(--border-light);
+}
+
+.submenu-item .item-name {
+  font-size: 13px;
+}
+
+.submenu-item .item-cost {
+  font-size: 11px;
+  color: var(--mp-color);
+}
+
+.submenu-item .item-count {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.submenu-back {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.submenu-back:hover {
+  border-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+/* --- Damage Numbers --- */
+#damage-numbers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.damage-number {
+  position: absolute;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--hp-color);
+  text-shadow: 2px 2px 0 #000;
+  animation: damageFloat 1s ease-out forwards;
+  pointer-events: none;
+}
+
+.damage-number.heal {
+  color: var(--xp-color);
+}
+
+.damage-number.mp-cost {
+  color: var(--mp-color);
+  font-size: 18px;
+}
+
+.damage-number.critical {
+  font-size: 36px;
+  color: #ff8800;
+}
+
+.damage-number.miss {
+  color: var(--text-dim);
+  font-size: 20px;
+}
+
+@keyframes damageFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1.2);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+}
+
+/* --- Battle themes por andar --- */
+.battle-scene.floor-1 {
+  background: linear-gradient(180deg, #0d1a22 0%, #1a2a32 50%, #0d1a18 100%);
+}
+
+.battle-scene.floor-2 {
+  background: linear-gradient(180deg, #1a0d22 0%, #2a1a32 50%, #1a0d18 100%);
+}
+
+.battle-scene.floor-3 {
+  background: linear-gradient(180deg, #221a0d 0%, #322a1a 50%, #1a0d0d 100%);
+}
+
+.battle-scene.floor-4 {
+  background: linear-gradient(180deg, #1a1a0d 0%, #2a2a1a 50%, #0d1a22 100%);
+}

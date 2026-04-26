@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungeon Escape — JRPG</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=6">
+  <link rel="stylesheet" href="css/battle.css?v=9">
+  <link rel="stylesheet" href="css/ui.css?v=5">
+</head>
+<body>
+  <!-- Notificações de Loot -->
+  <div id="loot-notification"></div>
+
+  <div id="game-container">
+    <!-- TELA DE TÍTULO -->
+    <div id="screen-title" class="screen active">
+      <div class="title-content">
+        <h1 class="game-title">⚔️ Dungeon Escape</h1>
+        <p class="subtitle">Um JRPG de browser</p>
+        <button id="btn-new-game" class="jrpg-button">Novo Jogo</button>
+        <button id="btn-continue" class="jrpg-button" style="display:none">Continuar</button>
+        <button id="btn-credits" class="jrpg-button">Créditos</button>
+      </div>
+    </div>
+
+    <!-- TELA DE SELEÇÃO DE DIFICULDADE -->
+    <div id="screen-difficulty" class="screen">
+      <div class="difficulty-content">
+        <h2>Escolha a Dificuldade</h2>
+        <div class="difficulty-cards">
+          <div class="difficulty-card" data-difficulty="easy">
+            <div class="difficulty-icon">⚪</div>
+            <h3>Fácil</h3>
+            <p class="difficulty-desc">Para uma jornada tranquila.</p>
+            <ul class="difficulty-mods">
+              <li>+25% XP</li>
+              <li>+15% dano</li>
+              <li>-25% recebido</li>
+            </ul>
+          </div>
+          <div class="difficulty-card recommended" data-difficulty="normal">
+            <div class="difficulty-icon">🟡</div>
+            <h3>Normal</h3>
+            <p class="difficulty-desc">Experiência balanceada recomendada.</p>
+            <ul class="difficulty-mods">
+              <li>Padrão</li>
+              <li>Sem ajustes adicionais</li>
+            </ul>
+          </div>
+          <div class="difficulty-card" data-difficulty="hard">
+            <div class="difficulty-icon">🔴</div>
+            <h3>Difícil</h3>
+            <p class="difficulty-desc">Para veteranos corajosos.</p>
+            <ul class="difficulty-mods">
+              <li>-40% XP</li>
+              <li>-25% dano</li>
+              <li>+50% recebido</li>
+              <li>+20% inimigos</li>
+            </ul>
+          </div>
+        </div>
+        <p class="difficulty-permadeath">⚠️ Permadeath ativo em todos os modos.</p>
+        <button id="btn-difficulty-back" class="jrpg-button">Voltar</button>
+      </div>
+    </div>
+
+    <!-- TELA DE CRÉDITOS -->
+    <div id="screen-credits" class="screen">
+      <div class="credits-content">
+        <h2>Créditos</h2>
+        <p>Game Design & Code: Equipe Dungeon Escape</p>
+        <p>Arte: Placeholders CSS/Emoji (MVP)</p>
+        <p>Inspirado em Dragon Quest, Final Fantasy & Cave Story</p>
+        <p>2026 — HTML5, CSS3, JavaScript Puro</p>
+        <button id="btn-back-from-credits" class="jrpg-button">Voltar</button>
+      </div>
+    </div>
+
+    <!-- TELA DE EXPLORAÇÃO -->
+    <div id="screen-exploration" class="screen">
+      <div id="hud">
+        <div class="hud-row">
+          <span id="hud-name">Herói</span>
+          <span id="hud-level">Lv.1</span>
+        </div>
+        <div class="bar-container">
+          <div class="bar-label">HP</div>
+          <div class="bar-track"><div id="bar-hp" class="bar-fill hp"></div></div>
+          <span id="bar-hp-text">30/30</span>
+        </div>
+        <div class="bar-container">
+          <div class="bar-label">MP</div>
+          <div class="bar-track"><div id="bar-mp" class="bar-fill mp"></div></div>
+          <span id="bar-mp-text">10/10</span>
+        </div>
+        <div class="bar-container">
+          <div class="bar-label">XP</div>
+          <div class="bar-track"><div id="bar-xp" class="bar-fill xp"></div></div>
+          <span id="bar-xp-text">0/50</span>
+        </div>
+        <div id="hud-floor">Andar 1</div>
+        <div id="hud-stats" class="hud-stats">
+          <span id="hud-atk">ATK:5</span>
+          <span id="hud-def">DEF:3</span>
+          <span id="hud-spd">SPD:5</span>
+          <span id="hud-lck">LCK:3</span>
+          <span id="hud-gold">💰0</span>
+        </div>
+      </div>
+      <div id="exploration-content">
+        <canvas id="game-canvas" width="640" height="640"></canvas>
+        <canvas id="minimap-canvas" width="120" height="120"></canvas>
+      </div>
+      <div id="message-bar"></div>
+      <div id="floor-hint" class="floor-hint" title="Leia o diálogo para aprender sobre o andar">❓</div>
+    </div>
+
+    <!-- TELA DE BATALHA -->
+    <div id="screen-battle" class="screen">
+      <div class="battle-scene">
+        <div class="battle-hero">
+        <canvas id="battle-hero-canvas" width="64" height="64" class="hero-sprite-canvas"></canvas>
+          <div class="battle-stats">
+            <div id="battle-hero-name">Herói</div>
+            <div class="bar-container">
+              <div class="bar-label">HP</div>
+              <div class="bar-track"><div id="battle-hero-hp" class="bar-fill hp"></div></div>
+              <span id="battle-hero-hp-text"></span>
+            </div>
+            <div class="bar-container">
+              <div class="bar-label">MP</div>
+              <div class="bar-track"><div id="battle-hero-mp" class="bar-fill mp"></div></div>
+              <span id="battle-hero-mp-text"></span>
+            </div>
+          </div>
+        </div>
+        <div class="battle-enemy">
+          <canvas id="battle-enemy-canvas" width="64" height="64" class="enemy-sprite-canvas"></canvas>
+          <div class="battle-stats">
+            <div id="battle-enemy-name"></div>
+            <div class="bar-container">
+              <div class="bar-label">HP</div>
+              <div class="bar-track"><div id="battle-enemy-hp" class="bar-fill hp enemy"></div></div>
+              <span id="battle-enemy-hp-text"></span>
+            </div>
+          </div>
+        </div>
+        <div id="damage-numbers"></div>
+      </div>
+      <div class="battle-menu">
+        <div id="battle-log" class="battle-log"></div>
+        <div id="battle-actions" class="battle-actions">
+          <button data-action="attack" class="jrpg-button action-btn">⚔️ Atacar <kbd>1</kbd></button>
+          <button data-action="skill" class="jrpg-button action-btn">✨ Habilidade <kbd>2</kbd></button>
+          <button data-action="item" class="jrpg-button action-btn">🧪 Item <kbd>3</kbd></button>
+          <button data-action="flee" class="jrpg-button action-btn">🏃 Fugir <kbd>4</kbd></button>
+        </div>
+        <div id="battle-submenu" class="battle-submenu" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- TELA DE INVENTÁRIO -->
+    <div id="screen-inventory" class="screen">
+      <div class="inventory-panel">
+        <h2>Inventário</h2>
+        <div class="inv-tabs">
+          <button data-tab="items" class="tab-btn active">Itens</button>
+          <button data-tab="equip" class="tab-btn">Equipamento</button>
+          <button data-tab="status" class="tab-btn">Status</button>
+        </div>
+        <div id="inv-items" class="inv-content active">
+          <div id="inv-grid" class="inv-grid"></div>
+        </div>
+        <div id="inv-tooltip" class="inv-tooltip" style="display:none"></div>
+        <div id="inv-equip" class="inv-content">
+          <div class="equip-slots">
+            <div class="equip-slot" id="equip-weapon-slot" data-slot="weapon"><label>Arma</label><span id="equip-weapon">—</span></div>
+            <div class="equip-slot" id="equip-armor-slot" data-slot="armor"><label>Armadura</label><span id="equip-armor">—</span></div>
+            <div class="equip-slot" id="equip-accessory-slot" data-slot="accessory"><label>Acessório</label><span id="equip-accessory">—</span></div>
+          </div>
+          <canvas id="equip-hero-canvas" width="64" height="64" class="hero-sprite-canvas"></canvas>
+        </div>
+        <div id="inv-status" class="inv-content">
+          <div id="status-details" class="status-details"></div>
+        </div>
+        <button id="btn-inv-close" class="jrpg-button">Fechar [I/Esc]</button>
+      </div>
+    </div>
+
+    <!-- TELA DE DIÁLOGO -->
+    <div id="screen-dialogue" class="screen">
+      <div class="dialogue-box">
+        <div id="dialogue-portrait" class="dialogue-portrait"></div>
+        <div id="dialogue-name" class="dialogue-name"></div>
+        <div id="dialogue-text" class="dialogue-text"></div>
+        <div class="dialogue-prompt">▼ (Espaço para continuar)</div>
+      </div>
+    </div>
+
+    <!-- TELA DE GAME OVER -->
+    <div id="screen-gameover" class="screen">
+      <div class="gameover-content">
+        <h1>💀 Game Over</h1>
+        <p>Sua jornada terminou aqui...</p>
+        <div id="gameover-stats"></div>
+        <button id="btn-restart" class="jrpg-button">Tentar Novamente</button>
+      </div>
+    </div>
+
+    <!-- TELA DE VITÓRIA -->
+    <div id="screen-victory" class="screen">
+      <div class="victory-content">
+        <h1>🏆 Vitória!</h1>
+        <p>Você escapou da dungeon e recuperou sua memória!</p>
+        <div id="victory-stats"></div>
+        <button id="btn-victory-restart" class="jrpg-button">Jogar Novamente</button>
+      </div>
+    </div>
+
+    <!-- TELA DE LEVEL UP -->
+    <div id="screen-levelup" class="screen">
+      <div class="levelup-content">
+        <h1>⬆️ Level Up!</h1>
+        <div id="levelup-details"></div>
+        <button id="btn-levelup-close" class="jrpg-button">Continuar</button>
+      </div>
+    </div>
+
+    <!-- TELA DE PAUSA -->
+    <div id="screen-pause" class="screen">
+      <div class="pause-content">
+        <h2>Pausa</h2>
+        <button id="btn-resume" class="jrpg-button">Continuar</button>
+        <button id="btn-pause-inventory" class="jrpg-button">Inventário</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Script order matters: dependencies first -->
+  <script src="js/state.js?v=1"></script>
+  <script src="js/difficulty.js?v=1"></script>
+  <script src="js/bestiary_sprites.js?v=1"></script>
+  <script src="js/input.js?v=1"></script>
+  <script src="js/data/enemies.js?v=1"></script>
+  <script src="js/data/bosses.js?v=1"></script>
+  <script src="js/data/items.js?v=1"></script>
+  <script src="js/data/dialogues.js?v=1"></script>
+  <script src="js/devMode.js?v=1"></script>
+  <script src="js/fogOfWar.js?v=1"></script>
+  <script src="js/render.js?v=1"></script>
+  <script src="js/dungeon.js?v=1"></script>
+  <script src="js/inventory.js?v=1"></script>
+  <script src="js/save.js?v=1"></script>
+  <script src="js/battle.js?v=1"></script>
+  <script src="js/ui.js?v=1"></script>
+  <script src="js/main.js?v=72"></script>
+</body>
+</html>

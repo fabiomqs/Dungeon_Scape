@@ -1,0 +1,34 @@
+{
+  "character": "THERON",
+  "source": "procedural_canvas",
+  "palette": {
+    "skin": "#C99D7E",
+    "skinShadow": "#8E6442",
+    "hair": "#A04020",
+    "hairShadow": "#6B2510",
+    "eyes": "#F2C94C",
+    "tunic": "#2B5F75",
+    "leather": "#3E2A1C",
+    "metal": "#C0A060",
+    "outline": "#0A0A0A"
+  },
+  "exploration": {
+    "tileSize": 16,
+    "directions": ["south", "north", "east", "west"],
+    "states": ["idle_1", "idle_2", "walk_1", "walk_2", "walk_3", "walk_4", "interact"]
+  },
+  "battle": {
+    "tileSize": 32,
+    "facing": "right",
+    "states": ["idle_1", "idle_2", "attack_1", "attack_2", "attack_3", "cast_1", "cast_2", "cast_3", "heal_1", "heal_2", "buff_1", "buff_2", "damage", "victory_1", "victory_2", "defeat"]
+  },
+  "portraits": {
+    "tileSize": 48,
+    "variants": ["neutral", "determined", "surprised", "wounded"]
+  },
+  "overlays": {
+    "armor": ["steel_mail", "bone_mantle", "obsidian_cuirass", "seal_robes"],
+    "weapon": ["polished_steel_sword", "sepulchral_scythe", "igneous_blade", "apprentice_sealer_sword"],
+    "accessory": ["vigor_ring", "spectral_amulet", "ash_earring", "silver_seal"]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "palette": {
+    "NEUTRO_PRETO": "#0A0A0A",
+    "NEUTRO_ESCURO": "#1E1E2A",
+    "NEUTRO_MEDIO": "#3D3D52",
+    "NEUTRO_CLARO": "#6A6A80",
+    "NEUTRO_QUASE_BRANCO": "#B8B8C8",
+    "NEUTRO_BRANCO": "#F0F0F4",
+    "PELE_CLARA": "#C99D7E",
+    "PELE_SOMBRA": "#8E6442",
+    "PELE_BRILHO": "#E8C8A8",
+    "VERMELHO_ESCURO": "#6B1515",
+    "VERMELHO": "#A82020",
+    "LARANJA": "#E05A10",
+    "LARANJA_BRILHO": "#FF6020",
+    "AMARELO_ESCURO": "#8B7030",
+    "AMARELO": "#E0A020",
+    "DOURADO_BRILHO": "#F2C94C",
+    "VERDE_MUSGO": "#2D5530",
+    "VERDE_SLIME": "#5FA060",
+    "VERDE_TOXICO": "#9FD020",
+    "AZUL_ESCURO": "#1A3050",
+    "AZUL_PETROLEO": "#2B5F75",
+    "AZUL_MEDIO": "#4080F0",
+    "AZUL_GELO": "#A8D8E8",
+    "CIANO_ESPECTRAL": "#60C0D0",
+    "ROXO_ESCURO": "#3A1845",
+    "ROXO": "#5B2A86",
+    "ROXO_VIOLACEO": "#9B59B6",
+    "VIOLETA_ESPECTRAL": "#8A3FBF",
+    "MARROM_ESCURO": "#3E2A1C",
+    "MARROM": "#5C3D26",
+    "MARROM_CLARO": "#8B5A2B",
+    "FERRUGEM": "#6B3518"
+  },
+  "floors": {
+    "1": {
+      "name": "Masmorra Umida",
+      "dominants": ["NEUTRO_PRETO", "NEUTRO_ESCURO", "NEUTRO_MEDIO", "NEUTRO_CLARO", "AZUL_PETROLEO", "VERDE_MUSGO", "VERDE_SLIME"],
+      "accents": ["MARROM", "AMARELO_ESCURO"],
+      "signature": "VERDE_SLIME"
+    },
+    "2": {
+      "name": "Catacumbas",
+      "dominants": ["ROXO_ESCURO", "ROXO", "VIOLETA_ESPECTRAL", "NEUTRO_QUASE_BRANCO", "NEUTRO_MEDIO"],
+      "accents": ["FERRUGEM", "VIOLETA_ESPECTRAL"],
+      "signature": "VIOLETA_ESPECTRAL"
+    },
+    "3": {
+      "name": "Camaras de Magma",
+      "dominants": ["VERMELHO_ESCURO", "VERMELHO", "LARANJA", "LARANJA_BRILHO", "AMARELO", "NEUTRO_PRETO"],
+      "accents": ["AMARELO_ESCURO"],
+      "signature": "LARANJA_BRILHO"
+    },
+    "4": {
+      "name": "Santuario do Selador",
+      "dominants": ["NEUTRO_BRANCO", "NEUTRO_QUASE_BRANCO", "DOURADO_BRILHO", "AMARELO", "AZUL_GELO", "CIANO_ESPECTRAL"],
+      "accents": ["AZUL_ESCURO", "ROXO_VIOLACEO"],
+      "signature": "DOURADO_BRILHO"
+    }
+  },
+  "sizes": {
+    "tile": [16, 16],
+    "explorationSprite": [16, 16],
+    "battleSprite": [32, 32],
+    "bossMap": [32, 32],
+    "bossBattle": [64, 64],
+    "itemIcon": [16, 16],
+    "dialogPortrait": [48, 48],
+    "largePortrait": [64, 64],
+    "statusIcon": [8, 8]
+  },
+  "rules": {
+    "forbiddenColors": ["#FFFFFF", "#000000"],
+    "lightDirection": "top-left",
+    "characterOutline": "NEUTRO_PRETO",
+    "canvasSmoothing": false,
+    "cssImageRendering": "pixelated"
+  }
+}

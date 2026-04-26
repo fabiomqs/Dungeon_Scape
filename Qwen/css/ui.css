@@ -1,0 +1,162 @@
+/* ============================================
+   Dungeon Escape — CSS de UI (Menus, Diálogos)
+   ============================================ */
+
+/* --- Scrollbar customizada --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
+
+/* --- Focus styles (acessibilidade) --- */
+*:focus {
+  outline: 2px solid var(--border-light);
+  outline-offset: 2px;
+}
+
+button:focus {
+  outline-color: #5af;
+}
+
+/* --- Keyboard shortcut badges --- */
+kbd {
+  display: inline-block;
+  background: var(--bg-dark);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-family: var(--font-main);
+  font-size: 11px;
+  line-height: 1.4;
+  margin-left: 4px;
+}
+
+/* --- Utilitários --- */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.mt-8 { margin-top: 8px; }
+.mb-8 { margin-bottom: 8px; }
+
+/* --- Notificação de Loot --- */
+#loot-notification {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  width: 280px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.loot-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  animation: loot-slide-in 0.3s ease-out, loot-fade-out 0.5s ease-in forwards;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.loot-item-icon {
+  font-size: 28px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.loot-item-info {
+  flex: 1;
+}
+
+.loot-item-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.loot-item-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.loot-item-count {
+  font-size: 12px;
+  color: var(--gold-color);
+  font-weight: bold;
+}
+
+/* Tipos de item com cores diferentes */
+.loot-item.consumable { border-color: #4a4; }
+.loot-item.equipment { border-color: #48f; }
+.loot-item.key { border-color: #fa0; }
+.loot-item.gold { border-color: #fc0; }
+
+@keyframes loot-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes loot-fade-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+/* --- Status Detail Rows --- */
+.status-details .stat-detail-value {
+  font-weight: bold;
+}
+
+.stat-base {
+  color: var(--text-secondary);
+}
+
+.stat-equip {
+  color: #6f6;
+}
+
+.stat-total {
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* --- Tooltip stats --- */
+.tooltip-stats {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-color);
+}
+
+.tooltip-stat-row {
+  font-size: 11px;
+  margin-bottom: 2px;
+  color: var(--text-secondary);
+}
